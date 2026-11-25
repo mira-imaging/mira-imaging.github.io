@@ -1,6 +1,19 @@
 # For now, the news list should be sorted manually
 list:
   - text: >-
+      Our preprint <b>“SHARPnP: Self-Supervised and Plug-and-Play Hyperspectral
+      Super-Resolution from Real Noisy Unaligned Camera Measurements”</b> is now
+      available on <a href="https://arxiv.org/abs/2611.33032">arXiv</a>. It presents
+      a self-supervised registration-and-plug-and-play approach for RGB-guided
+      hyperspectral super-resolution from real noisy, unaligned camera measurements.
+    date: Nov 2026
+    link: /news/20261124-paper-sharpnp/
+    page:
+      url: /news/20261124-paper-sharpnp/
+      title: "SHARPnP: Self-Supervised and Plug-and-Play Hyperspectral Super-Resolution from Real Noisy Unaligned Camera Measurements"
+    thumbnail: /media/images/20261124_sharpnp_pub/forward-pass.webp
+
+  - text: >-
       <b>Mohamad Jouni</b> and <b>Brayan Monroy</b> will present their work at the
       <a href="https://gdr-iasis.cnrs.fr/reunions/self-supervised-visual-learning-methods-applications-and-challenges-2/">GdR IASIS workshop on self-supervised visual learning</a>
       on <b>15 October 2026</b> at Université Paris Cité, Paris, France.

@@ -5,6 +5,9 @@ types:
   - &conference
     name: Conference
     code: C
+  - &preprint
+    name: Preprint
+    code: P
 
 venues:
   - &scidata
@@ -38,6 +41,7 @@ author_members:
   Mauro Dalla Mura: dallamum
   Jorge Bacca: baccaj
   Daniele Picone: piconed
+  Brayan Monroy: monroyb
 
 publications:
   - title: A Multimodal hyperspectral dataset of cocoa beans with physicochemical annotation
@@ -134,3 +138,53 @@ publications:
         icon: *ic-link
         type: News
     id: "JouniGD26:bmvc"
+
+  - title: "SHARPnP: Self-Supervised and Plug-and-Play Hyperspectral Super-Resolution from Real Noisy Unaligned Camera Measurements"
+    authors:
+      - Mohamad Jouni
+      - Brayan Monroy
+      - Jorge Bacca
+      - Mauro Dalla Mura
+    type: *preprint
+    venue:
+      title: arXiv
+    year: 2026
+    thumbnail: /media/images/20261124_sharpnp_pub/forward-pass.webp
+    thumbnail_alt: SHARPnP pipeline showing cross-modal registration followed by plug-and-play fusion
+    summary: >-
+      A self-supervised registration-and-plug-and-play framework reconstructs
+      51-band VIS-NIR images from noisy, unaligned RGB-HSI snapshots without
+      clean high-resolution references.
+    links:
+      - link: https://arxiv.org/abs/2611.33032
+        icon: *ic-pdf
+        type: Paper (arXiv)
+      - link: /news/20261124-paper-sharpnp/
+        icon: *ic-link
+        type: News
+      # - link: https://bmvc2026.bmva.org/programme/accepted_papers/
+      #   icon: *ic-link
+      #   type: Accept. Papers (BMVC)
+      # - link: https://arxiv.org/abs/2609.01060
+      #   icon: *ic-pdf
+      #   type: Paper (arXiv)
+      # - link: https://hal.science/hal-05727748
+      #   icon: *ic-pdf
+      #   type: Paper (HAL)
+      # - link: https://bmvc2026.bmva.org/programme/accepted_papers/
+      #   icon: *ic-poster
+      #   type: Poster
+      # - link: https://bmvc2026.bmva.org/programme/accepted_papers/
+      #   icon: *ic-video
+      #   type: Video
+    id: "JouniMBD26:arxiv"
+    bibtex: |-
+      @misc{jouni2026sharpnp,
+        title={SHARPnP: Self-Supervised and Plug-and-Play Hyperspectral Super-Resolution from Real Noisy Unaligned Camera Measurements},
+        author={Mohamad Jouni and Brayan Monroy and Jorge Bacca and Mauro Dalla Mura},
+        year={2026},
+        eprint={2611.33032},
+        archivePrefix={arXiv},
+        primaryClass={cs.CV},
+        url={https://arxiv.org/abs/2611.33032}
+      }

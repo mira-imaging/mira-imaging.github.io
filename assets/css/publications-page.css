@@ -48,8 +48,8 @@
     margin-bottom: 2rem;
 }
 
-.publications-page-item-no-image {
-    grid-template-columns: minmax(0, 1fr);
+.publications-page-item-no-image > .publications-page-content {
+    grid-column: 2;
 }
 
 .publications-page-thumbnail {
@@ -212,6 +212,10 @@ a.publications-page-member:hover {
     .publications-page-item {
         grid-template-columns: minmax(0, 1fr);
         gap: 1rem;
+    }
+
+    .publications-page-item-no-image > .publications-page-content {
+        grid-column: 1;
     }
 
     .publications-page-thumbnail {

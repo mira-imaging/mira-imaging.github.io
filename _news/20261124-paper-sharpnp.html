@@ -1,0 +1,143 @@
+---
+layout: page_padded
+title: SHARPnP Preprint on arXiv
+image: /media/images/20261124_sharpnp_pub/forward-pass.webp
+---
+
+{% assign news_item = site.data.news.list | where: "page.url", page.url | first %}
+{% assign pub = site.data.publications.publications | where: "id", "JouniMBD26:arxiv" | first %}
+{% assign media_dir = site.baseurl | append: '/' | append: 'media/images/20261124_sharpnp_pub' %}
+
+<div class="page-container">
+  <header class="page-header">
+    <h1 class="title">{{ news_item.page.title }}</h1>
+
+    <h2 class="authors">
+      Mohamad Jouni, Brayan Monroy, Jorge Bacca, Mauro Dalla Mura
+    </h2>
+
+    <div class="publication-links publication-links-centered" style="text-align: center;">
+    {% for link in pub.links %}
+      {% if link.link %}
+        {%- if link.link contains '://' -%}
+          <a href="{{ link.link }}" class="publication-link">
+        {%- else -%}
+          <a href="{{ site.baseurl }}{{ link.link }}" class="publication-link">
+        {%- endif -%}
+            <i style="font-style:normal" class="{{- link.icon -}}"></i>
+            {{ link.type }}
+          </a>
+      {% endif %}
+    {% endfor %}
+    </div>
+  </header>
+
+  <section class="description">
+    <p>{{ news_item.text }}</p>
+  </section>
+
+  <div class="gallery-grid">
+    <figure class="gallery-figure">
+      <img
+        src="{{ media_dir }}/teaser.webp"
+        alt="High-resolution RGB, low-resolution hyperspectral input, SHARPnP reconstruction, visible and near-infrared crops, and the dual-camera capture setup"
+        class="section-image"
+        style="width: 100%; max-width: 1100px; height: auto; box-shadow: 0 0 0;"
+      >
+      <figcaption>
+        <strong>
+          SHARPnP fuses a noisy snapshot hyperspectral capture with an unaligned high-resolution
+          RGB view to reconstruct 51 visible-near-infrared bands spanning 450–850 nm.
+        </strong>
+      </figcaption>
+    </figure>
+  </div>
+
+  <section class="description">
+    <h3 class="section-title">Abstract</h3>
+
+    <p>
+      Affordable snapshot hyperspectral cameras capture spectral images in a single exposure but
+      suffer from limited spatial resolution and sensor noise. Low-cost RGB cameras provide fine
+      visible details to guide NIR reconstruction, but introduce spatially varying cross-camera
+      misalignment. Supervised fusion methods require relatively large datasets of clean,
+      high-resolution hyperspectral images, are sensitive to sensor noise, and generalize poorly
+      across new sensors.
+    </p>
+
+    <p>
+      We introduce SHARPnP, an interpretable, flexible framework coupling registration and
+      reconstruction for RGB-guided hyperspectral super-resolution from noisy, unaligned
+      measurements without clean references. We adapt a pretrained registration model via a
+      cross-view loss backpropagated through a fixed plug-and-play fusion module. Temporal and
+      recorrupted pairs enable reference-free self-supervision on noisy inputs. At test time, we
+      calibrate cross-camera radiometry and refine alignment.
+      Plug-and-play fusion employs sequential three-band denoising.
+    </p>
+
+    <p>
+      On the REAL benchmark,
+      SHARPnP outperforms supervised fusion baselines at 4x, 8x, and 16x on clean inputs and at
+      4x under Gaussian noise (sigma=5/255, 10/255). On native RGB-HSI snapshot measurements, it
+      reconstructs all 51 VIS-NIR bands, beyond the conventional 31-band VIS setting, without
+      high-resolution references.
+    </p>
+  </section>
+
+  <div class="gallery-grid">
+    <figure class="gallery-figure">
+      <img
+        src="{{ media_dir }}/forward-pass.webp"
+        alt="SHARPnP pipeline showing cross-modal registration followed by plug-and-play fusion"
+        class="section-image"
+        style="width: 100%; max-width: 1100px; height: auto; box-shadow: 0 0 0;"
+      >
+      <figcaption>
+        <strong>
+          The SHARPnP forward pass combines cross-modal registration with iterative plug-and-play
+          fusion using a frozen RGB denoiser applied to sequential spectral triplets.
+        </strong>
+      </figcaption>
+    </figure>
+  </div>
+
+  <!-- Acknowledgements -->
+  <section class="description acknowledgements">
+    <h3 class="section-title">Acknowledgements</h3>
+
+    <p>
+      This work was supported by the Institut Carnot Logiciels et Systèmes Intelligents (Carnot LSI)
+      and by the French National Research Agency (ANR) under the France 2030 programme with reference
+      ANR-23-IACL-0006. The computations were performed using the GRICAD infrastructure
+      (GRANT CPER07_13 CIRA, ANR10 LABX56, ANR-10-EQPX-29-01).
+    </p>
+
+    <p>
+      Data acquisitions were carried out with the support of the
+      Multi-camera Imaging Research and Acquisition (MIRA) Platform
+      (<a href="https://mira-imaging.github.io/">https://mira-imaging.github.io/</a>)
+      of GIPSA-lab, which provided the camera setup and the acquisition and research resources used
+      in this work. The MIRA Platform is developed with the financial support of the Institut Carnot
+      Logiciels et Systèmes Intelligents (Carnot LSI).
+    </p>
+
+    <p>
+      The authors thank Dr. Amaury Negre for his contributions to the ROS-based acquisition software.
+    </p>
+  </section>
+
+  <section>
+    <div class="publication-links publication-links-centered" style="text-align: center;">
+      <b>
+        <a href="{{- site.baseurl -}}/publications/" class="publication-btn publication-btn-text">
+          Publications Page
+        </a>
+        <a href="{{- site.baseurl -}}/news/" class="publication-btn publication-btn-text">
+          News Page
+        </a>
+      </b>
+    </div>
+  </section>
+
+  <link rel="stylesheet" href="{{ '/assets/css/news-item-page.css' | relative_url }}">
+</div>
