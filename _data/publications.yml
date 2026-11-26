@@ -119,9 +119,12 @@ publications:
       hyperspectral super-resolution under real camera misalignment with a low
       computational footprint.
     links:
-      - link: https://bmvc2026.bmva.org/programme/accepted_papers/
+      - link: https://www.bmva-archive.org.uk/bmvc/2026/assets/papers/01309.pdf
+        icon: *ic-pdf
+        type: Paper (BMVC)
+      - link: https://bmvc2026.bmva.org/proceedings/papers/paper_01309/
         icon: *ic-link
-        type: Accept. Papers (BMVC)
+        type: Proceedings
       - link: https://arxiv.org/abs/2609.01060
         icon: *ic-pdf
         type: Paper (arXiv)
@@ -138,6 +141,16 @@ publications:
         icon: *ic-link
         type: News
     id: "JouniGD26:bmvc"
+    bibtex: |-
+      @inproceedings{JouniGD26:bmvc,
+        title={Lightweight Interpretable RGB-Guided Hyperspectral Super-Resolution under Real Cross-resolution Misalignment},
+        author={Jouni, Mohamad and Godet, Aurélien and Dalla Mura, Mauro},
+        booktitle={Proceedings of the British Machine Vision Conference 2026},
+        publisher={British Machine Vision Association},
+        year={2026},
+        doi={10.5244/C.40.315},
+        url={https://doi.org/10.5244/C.40.315}
+      }
 
   - title: "SHARPnP: Self-Supervised and Plug-and-Play Hyperspectral Super-Resolution from Real Noisy Unaligned Camera Measurements"
     authors:
