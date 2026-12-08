@@ -8,9 +8,9 @@ permalink: /equipment/
 <div class="platform-page">
   <h1>{{ page.title }}</h1>
   <p>
-    At MIRA, we combine RGB cameras with snapshot multispectral and hyperspectral cameras to study
-    real scenes in the visible and near-infrared. A snapshot camera records its spectral bands in a
-    single exposure, so we can image moving subjects such as flowing liquids. Paired camera views
+    At MIRA, we combine RGB, UV-sensitive monochrome, and snapshot multispectral and hyperspectral
+    cameras to study real scenes from the ultraviolet to the near-infrared. A snapshot camera records
+    its spectral bands in a single exposure, so we can image moving subjects such as flowing liquids. Paired camera views
     also let us study how sensor noise, differences in resolution, and misalignment affect image
     registration and reconstruction in real acquisitions.
   </p>
@@ -18,7 +18,16 @@ permalink: /equipment/
     <h2>Cameras and instruments</h2>
     {% for camera in equipment.instruments %}
       <article class="equipment-instrument" id="{{ camera.id | escape }}">
-        {% if camera.photo %}<img src="{{ camera.photo | relative_url }}" alt="{{ camera.alt | escape }}" loading="lazy">{% endif %}
+        {% if camera.photo %}
+          <figure>
+            <div class="equipment-thumbnail">
+              <img src="{{ camera.photo | relative_url }}" alt="{{ camera.alt | escape }}" loading="lazy">
+            </div>
+            {% if camera.photo_credit and camera.photo_source %}
+              <figcaption>Image from <a href="{{ camera.photo_source | escape }}">{{ camera.photo_credit | escape }}</a></figcaption>
+            {% endif %}
+          </figure>
+        {% endif %}
         <div>
           <h3>{{ camera.name | escape }}</h3>
           <p>{{ camera.modality | escape }}{% if camera.mode %} · {{ camera.mode | escape }}{% endif %}</p>
@@ -26,6 +35,7 @@ permalink: /equipment/
             {% if camera.spectral_range %}<dt>Spectral range</dt><dd>{{ camera.spectral_range | escape }}</dd>{% endif %}
             {% if camera.bands %}<dt>Spectral bands</dt><dd>{{ camera.bands | escape }}</dd>{% endif %}
             {% if camera.resolution %}<dt>Spatial resolution</dt><dd>{{ camera.resolution | escape }}</dd>{% endif %}
+            {% if camera.frame_rate %}<dt>Frame rate</dt><dd>{{ camera.frame_rate | escape }}</dd>{% endif %}
           </dl>
           {% if camera.details.size > 0 %}
             <details><summary>Technical details</summary>
@@ -38,14 +48,25 @@ permalink: /equipment/
   </section>
   <section>
     <h2>Acquisition setups</h2>
-    <p>
-      For RGB-guided reconstruction, we pair an Ultris SR5 with a Raspberry Pi RGB camera.
-      The two viewpoints capture complementary spectral and spatial detail. For flow imaging at LEGI,
-      we used the Toucan and Ultris alongside an RGB camera to observe moving liquid under controlled illumination.
-    </p>
     {% for setup in equipment.setups %}
       <article class="equipment-setup">
         <h3>{{ setup.name | escape }}</h3>
+        {% case setup.id %}
+          {% when 'sharpnp' %}
+            <p>
+              This campaign supplied real camera measurements for the SHARPnP study on self-supervised
+              hyperspectral super-resolution. Noisy snapshot hyperspectral images and high-resolution RGB
+              observations were used to evaluate reconstruction across 51 visible and near-infrared bands,
+              with cross-camera misalignment and without clean high-resolution hyperspectral references.
+            </p>
+          {% when 'legi-flow' %}
+            <p>
+              MIRA deployed the Toucan and Ultris SR5 cameras for an experimental fluid-flow system with laser excitation,
+              for an acquisition campaign at the LEGI lab of the UGA (April 2024). The acquisitions
+              explored the contribution of multispectral and hyperspectral measurements to flow
+              characterization alongside conventional RGB imaging.
+            </p>
+        {% endcase %}
         {% if setup.photo %}<img src="{{ setup.photo | relative_url }}" alt="{{ setup.alt | escape }}" loading="lazy">{% endif %}
         {% if setup.instruments.size > 0 %}
           <p>Featured instruments:

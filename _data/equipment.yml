@@ -1,11 +1,13 @@
 setups:
-  - name: RGB-guided hyperspectral imaging
-    photo: /media/images/20261124_sharpnp_pub/teaser.webp
-    alt: RGB and hyperspectral measurements, the SHARPnP reconstruction and the two cameras on their mount
-    instruments: [ultris-sr5]
-    example: /news/20261124-paper-sharpnp/#reconstruction
-    example_label: View the SHARPnP reconstruction
-  - name: Multispectral and hyperspectral imaging of fluid flow
+  # - id: sharpnp
+  #   name: "SHARPnP research data campaign: Snapshot RGB-Hyperspectral imaging for super-resolution"
+  #   photo: /media/images/20261124_sharpnp_pub/teaser.webp
+  #   alt: RGB and hyperspectral measurements, the SHARPnP reconstruction and the two cameras on their mount
+  #   instruments: [ultris-sr5]
+  #   example: /news/20261124-paper-sharpnp/#reconstruction
+  #   example_label: View the SHARPnP reconstruction
+  - id: legi-flow
+    name: Multispectral and hyperspectral imaging of fluid flow
     photo: /media/images/20240409_legi_acquisition/20240409_162334.jpg
     alt: Toucan, Ultris SR5 and RGB cameras arranged around the LEGI flow experiment
     instruments: [toucan, ultris-sr5]
@@ -13,20 +15,6 @@ setups:
     example_label: View the LEGI acquisition campaign
 
 instruments:
-  - id: toucan
-    name: Silios Toucan
-    modality: Multispectral
-    mode: Snapshot
-    # https://www.silios.com/toucan-camera
-    spectral_range: 400–900 nm
-    bands: 10
-    resolution: 512 × 512 pixels per band
-    photo: /media/images/20240409_legi_acquisition/PXL_20260311_142523195.jpeg
-    alt: Silios Toucan multispectral camera
-    details:
-      Filter arrangement: 4 × 4 colour filter array
-      Bit depth: 10 bits
-      Interface: USB 3.0
   - id: ultris-sr5
     name: Cubert Ultris SR5
     modality: Hyperspectral
@@ -35,6 +23,7 @@ instruments:
     spectral_range: 450–850 nm
     bands: 51
     resolution: 290 × 275 pixels per band
+    frame_rate: Up to 15 fps
     photo: /media/images/20240409_legi_acquisition/PXL_20260311_142507152.jpeg
     alt: Cubert Ultris SR5 hyperspectral camera
     details:
@@ -43,3 +32,83 @@ instruments:
       Readout: Global shutter
       Bit depth: 12 bits
       Interface: Gigabit Ethernet
+  - id: basler-a2a2840-48umuv
+    name: Basler ace 2 a2A2840-48umUV
+    photo: /media/images/equipment/basler-a2a2840-48umuv.jpg
+    alt: Close-up of the Basler ace 2 UV camera showing its C-mount sensor opening
+    photo_credit: Edmund Optics
+    photo_source: https://www.edmundoptics.com/p/basler-ace2-a2a2840-48umuv-ultraviolet-uv-usb3-camera/54734/
+    modality: Monochrome UV
+    mode: Global shutter
+    spectral_range: 200–400 nm
+    resolution: 2840 × 2840 pixels (default)
+    # https://docs.baslerweb.com/a2a2840-48umuv
+    frame_rate: Up to 48 fps
+    details:
+      Sensor: Sony IMX487
+      Sensor format: 2/3 inch
+      Pixel size: 2.74 × 2.74 µm
+      Lens mount: C-mount
+      Interface: USB 3.0
+  - id: toucan
+    name: Silios Toucan
+    modality: Multispectral
+    mode: Snapshot
+    # https://www.silios.com/toucan-camera
+    spectral_range: 400–900 nm
+    bands: 10
+    resolution: 512 × 512 pixels per band
+    # https://www.silios.com/_files/ugd/153fe5_83007810bced49efb2ac5f21753216da.pdf
+    frame_rate: 65 fps (camera acquisition), 20 fps (COLOR SHADES Lab)
+    photo: /media/images/20240409_legi_acquisition/PXL_20260311_142523195.jpeg
+    alt: Silios Toucan multispectral camera
+    details:
+      Filter arrangement: 4 × 4 colour filter array
+      Bit depth: 10 bits
+      Interface: USB 3.0
+  - id: raspberry-pi-hq
+    name: Raspberry Pi High Quality Camera
+    photo: /media/images/equipment/raspberry-pi-hq.jpg
+    alt: Three-quarter view of the Raspberry Pi High Quality Camera showing its C/CS-mount sensor opening
+    photo_credit: PiShop
+    photo_source: https://www.pishop.ca/product/raspberry-pi-hq-camera-cs/
+    modality: RGB
+    mode: Rolling shutter
+    resolution: 4056 × 3040 pixels (12.3 MP)
+    # https://www.raspberrypi.com/documentation/accessories/camera.html
+    frame_rate: 50 fps at 2028 × 1080, 40 fps at 2028 × 1520, 120 fps at 1332 × 990
+    details:
+      Sensor: Sony IMX477
+      Interface: MIPI CSI-2
+  - id: raspberry-pi-ai
+    name: Raspberry Pi AI Camera
+    photo: /media/images/equipment/raspberry-pi-ai.jpg
+    alt: Three-quarter view of the Raspberry Pi AI Camera showing its lens and camera module
+    photo_credit: Akizuki Denshi
+    photo_source: https://akizukidenshi.com/catalog/g/g130062/
+    modality: RGB
+    mode: Rolling shutter
+    resolution: 4056 × 3040 pixels (12.3 MP)
+    # https://www.raspberrypi.com/products/ai-camera/
+    frame_rate: 10 fps at 4056 × 3040, 30 fps at 2028 × 1520
+    details:
+      Sensor: Sony IMX500 Intelligent Vision Sensor
+      Processing: Integrated neural network accelerator
+      Focus: Manually adjustable
+      Interface: MIPI CSI-2
+  - id: raspberry-pi-global-shutter
+    name: Raspberry Pi Global Shutter Camera
+    photo: /media/images/equipment/raspberry-pi-global-shutter.jpg
+    alt: Three-quarter view of the Raspberry Pi Global Shutter Camera showing its C/CS lens mount and sensor
+    photo_credit: The Pi Hut
+    photo_source: https://thepihut.com/products/raspberry-pi-global-shutter-camera
+    modality: RGB
+    mode: Global shutter
+    resolution: 1456 × 1088 pixels (1.6 MP)
+    # https://www.raspberrypi.com/products/raspberry-pi-global-shutter-camera/
+    frame_rate: Up to 60 fps at 1456 × 1088
+    details:
+      Sensor: Sony IMX296
+      Lens mount: C/CS-mount
+      External trigger: Supported
+      Interface: MIPI CSI-2

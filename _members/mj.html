@@ -6,13 +6,14 @@ permalink: /mj/
 ---
 
 {% assign pfp_dir = site.data.general.images_dirs.profile_pictures %}
+{% assign member = site.data.members.members | where: "key", "jounim" | first %}
 
 <h1 class="news-section-title">Mohamad Jouni</h1>
 
 <div class="member-card" style="margin-bottom: 2.5rem; align-items: flex-start;">
 
     <img
-        src="{{ site.baseurl }}/{{ pfp_dir }}/mohamad_jouni.png"
+        src="{{ pfp_dir | append: '/' | append: member.photo | relative_url }}"
         class="member-photo"
         alt="Mohamad Jouni"
     >
