@@ -1,0 +1,67 @@
+---
+layout: page_padded
+title: Equipment and Acquisition Setups
+permalink: /equipment/
+---
+{% assign equipment = site.data.equipment %}
+<link rel="stylesheet" href="{{ '/assets/css/platform-pages.css' | relative_url }}">
+<div class="platform-page">
+  <h1>{{ page.title }}</h1>
+  <p>
+    At MIRA, we combine RGB cameras with snapshot multispectral and hyperspectral cameras to study
+    real scenes in the visible and near-infrared. A snapshot camera records its spectral bands in a
+    single exposure, so we can image moving subjects such as flowing liquids. Paired camera views
+    also let us study how sensor noise, differences in resolution, and misalignment affect image
+    registration and reconstruction in real acquisitions.
+  </p>
+  <section>
+    <h2>Cameras and instruments</h2>
+    {% for camera in equipment.instruments %}
+      <article class="equipment-instrument" id="{{ camera.id | escape }}">
+        {% if camera.photo %}<img src="{{ camera.photo | relative_url }}" alt="{{ camera.alt | escape }}" loading="lazy">{% endif %}
+        <div>
+          <h3>{{ camera.name | escape }}</h3>
+          <p>{{ camera.modality | escape }}{% if camera.mode %} · {{ camera.mode | escape }}{% endif %}</p>
+          <dl>
+            {% if camera.spectral_range %}<dt>Spectral range</dt><dd>{{ camera.spectral_range | escape }}</dd>{% endif %}
+            {% if camera.bands %}<dt>Spectral bands</dt><dd>{{ camera.bands | escape }}</dd>{% endif %}
+            {% if camera.resolution %}<dt>Spatial resolution</dt><dd>{{ camera.resolution | escape }}</dd>{% endif %}
+          </dl>
+          {% if camera.details.size > 0 %}
+            <details><summary>Technical details</summary>
+              <dl>{% for field in camera.details %}<dt>{{ field[0] | escape }}</dt><dd>{{ field[1] | escape }}</dd>{% endfor %}</dl>
+            </details>
+          {% endif %}
+        </div>
+      </article>
+    {% endfor %}
+  </section>
+  <section>
+    <h2>Acquisition setups</h2>
+    <p>
+      For RGB-guided reconstruction, we pair an Ultris SR5 with a Raspberry Pi RGB camera.
+      The two viewpoints capture complementary spectral and spatial detail. For flow imaging at LEGI,
+      we used the Toucan and Ultris alongside an RGB camera to observe moving liquid under controlled illumination.
+    </p>
+    {% for setup in equipment.setups %}
+      <article class="equipment-setup">
+        <h3>{{ setup.name | escape }}</h3>
+        {% if setup.photo %}<img src="{{ setup.photo | relative_url }}" alt="{{ setup.alt | escape }}" loading="lazy">{% endif %}
+        {% if setup.instruments.size > 0 %}
+          <p>Featured instruments:
+            {% for id in setup.instruments %}
+              {% assign camera = equipment.instruments | where: "id", id | first %}
+              <a href="#{{ camera.id | escape }}">{{ camera.name | escape }}</a>{% unless forloop.last %}, {% endunless %}
+            {% endfor %}
+          </p>
+        {% endif %}
+        {% if setup.example %}<a class="publication-link" href="{% include publications/url.html url=setup.example %}">{{ setup.example_label | escape }}</a>{% endif %}
+      </article>
+    {% endfor %}
+  </section>
+  <section>
+    <h2>Discuss an acquisition</h2>
+    <p>Describe the scene or sample you want to image, whether it moves, and the spectral range you need.</p>
+    <a class="publication-link" href="{{ '/contact/' | relative_url }}">Contact the MIRA team</a>
+  </section>
+</div>

@@ -1,0 +1,45 @@
+setups:
+  - name: RGB-guided hyperspectral imaging
+    photo: /media/images/20261124_sharpnp_pub/teaser.webp
+    alt: RGB and hyperspectral measurements, the SHARPnP reconstruction and the two cameras on their mount
+    instruments: [ultris-sr5]
+    example: /news/20261124-paper-sharpnp/#reconstruction
+    example_label: View the SHARPnP reconstruction
+  - name: Multispectral and hyperspectral imaging of fluid flow
+    photo: /media/images/20240409_legi_acquisition/20240409_162334.jpg
+    alt: Toucan, Ultris SR5 and RGB cameras arranged around the LEGI flow experiment
+    instruments: [toucan, ultris-sr5]
+    example: /news/20240409-legi-acquisition/
+    example_label: View the LEGI acquisition campaign
+
+instruments:
+  - id: toucan
+    name: Silios Toucan
+    modality: Multispectral
+    mode: Snapshot
+    # https://www.silios.com/toucan-camera
+    spectral_range: 400–900 nm
+    bands: 10
+    resolution: 512 × 512 pixels per band
+    photo: /media/images/20240409_legi_acquisition/PXL_20260311_142523195.jpeg
+    alt: Silios Toucan multispectral camera
+    details:
+      Filter arrangement: 4 × 4 colour filter array
+      Bit depth: 10 bits
+      Interface: USB 3.0
+  - id: ultris-sr5
+    name: Cubert Ultris SR5
+    modality: Hyperspectral
+    mode: Snapshot
+    # Cubert ULTRIS SR5 datasheet: https://photonmission.com/wp-content/uploads/2023/04/Cubert-Ultris-SR5-Hyperspectral-Camera-Specs.pdf
+    spectral_range: 450–850 nm
+    bands: 51
+    resolution: 290 × 275 pixels per band
+    photo: /media/images/20240409_legi_acquisition/PXL_20260311_142507152.jpeg
+    alt: Cubert Ultris SR5 hyperspectral camera
+    details:
+      Spectral sampling: 8 nm
+      Lens mount: C-mount
+      Readout: Global shutter
+      Bit depth: 12 bits
+      Interface: Gigabit Ethernet

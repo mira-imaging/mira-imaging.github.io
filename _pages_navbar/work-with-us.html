@@ -1,0 +1,42 @@
+---
+layout: page_padded
+title: Work with Us
+permalink: /work-with-us/
+---
+{% assign positions = site.data.positions %}
+{% assign today = site.time | date: "%Y-%m-%d" %}
+{% assign open = positions.openings | where: "status", "open" %}
+{% assign dated = open | where_exp: "call", "call.deadline >= today" | sort: "deadline" %}
+{% assign rolling = open | where_exp: "call", "call.deadline == nil" %}
+{% assign openings = dated | concat: rolling %}
+<link rel="stylesheet" href="{{ '/assets/css/platform-pages.css' | relative_url }}">
+<div class="platform-page">
+  <h1>{{ page.title }}</h1>
+  <p>
+    MIRA brings together researchers, engineers and students to work on multi-modal spectral imaging systems
+    and solve real-world problems in spectral computer vision and optical co-design.
+    Projects range from spectral image acquisition, calibration and registration,
+    to image reconstruction, fusion, and real-world computer vision applications.
+  </p>
+  <section>
+    <h2>Open positions</h2>
+    {% for call in openings %}
+      <article>
+        <h3>{{ call.title | escape }}</h3>
+        <p>{{ call.role | escape }} · {{ call.host | escape }}</p>
+        <p>Supervisor: {% include reading_group/person.html person=call.supervisor %}</p>
+        <p>{% if call.deadline %}Apply by <time datetime="{{ call.deadline }}">{{ call.deadline | date: "%-d %B %Y" }}</time>{% else %}Rolling applications{% endif %}</p>
+        <p>{{ call.description | escape }}</p>
+        <a class="publication-link" href="{% include publications/url.html url=call.apply %}">Apply</a>
+        {% if call.brief %}<a class="publication-link" href="{% include publications/url.html url=call.brief %}">Project brief</a>{% endif %}
+      </article>
+    {% else %}
+      <p>There are currently no advertised openings.</p>
+    {% endfor %}
+  </section>
+  <section>
+    <h2>General enquiries</h2>
+    {% if positions.enquiries %}<p>{{ positions.enquiries | escape }}</p>{% endif %}
+    <a href="{{ '/contact/' | relative_url }}">Contact us</a>
+  </section>
+</div>

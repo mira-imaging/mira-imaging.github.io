@@ -1,0 +1,57 @@
+.platform-page {
+    max-width: 1050px;
+    margin: 0 auto;
+    overflow-wrap: anywhere;
+}
+
+.platform-page h1, .platform-page h2, .platform-page h3 {
+    font-weight: bold;
+    line-height: 1.4;
+    margin-bottom: .5rem;
+}
+
+.platform-page h1 { font-size: 1.5rem; }
+.platform-page h2 {
+    margin: 1.75rem 0 1rem;
+    padding-bottom: .4rem;
+    border-bottom: 1px solid #a1a1a1;
+    font-size: 1.3rem;
+}
+.platform-page h3 { font-size: 1.1rem; }
+.platform-page article { margin-bottom: 2rem; }
+.platform-page p { margin-bottom: .6rem; }
+.platform-page img { border-radius: 6px; }
+.platform-page .equipment-setup img {
+    display: block;
+    max-width: 100%;
+    max-height: 18rem;
+    margin: .75rem 0;
+}
+.platform-page .equipment-instrument {
+    display: grid;
+    grid-template-columns: 200px minmax(0, 1fr);
+    gap: 1.5rem;
+    scroll-margin-top: 6rem;
+}
+.platform-page .equipment-instrument > div { grid-column: 2; }
+.platform-page .equipment-instrument img { width: 100%; }
+.platform-page dl {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: .25rem 1rem;
+    margin: .6rem 0;
+}
+.platform-page dt { font-weight: 600; }
+.platform-page dd { margin: 0; }
+.platform-page summary {
+    width: fit-content;
+    color: #075a86;
+    cursor: pointer;
+    text-decoration: underline;
+}
+.platform-page :focus-visible { outline: 2px solid #0056b3; outline-offset: 3px; }
+@media (max-width: 650px) {
+    .platform-page .equipment-instrument { grid-template-columns: 1fr; gap: .75rem; }
+    .platform-page .equipment-instrument > div { grid-column: 1; }
+    .platform-page .equipment-instrument img { max-width: 360px; }
+}

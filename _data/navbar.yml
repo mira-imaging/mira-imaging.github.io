@@ -10,6 +10,9 @@ pages:
         permalink: /research/
         subpages:
 
+      - title: Equipment
+        permalink: /equipment/
+
       - title: Teaching
         permalink: /teaching/
         subpages:
@@ -46,6 +49,9 @@ pages:
 
   # - title: Gallery
   #   permalink: /gallery/
+
+  - title: Work with Us
+    permalink: /work-with-us/
 
   - title: Contact
     permalink: /contact/
