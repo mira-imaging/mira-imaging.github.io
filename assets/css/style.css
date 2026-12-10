@@ -46,7 +46,7 @@
 
 .home-content {
     display: grid;
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     align-items: start;
     max-width: 900px;         /* set a fixed readable width */
     margin: 0 auto;           /* center the whole grid horizontally */
@@ -70,8 +70,53 @@
 /* Responsive stacking */
 @media (max-width: 767px) {
     .home-content {
-        grid-template-columns: 1fr; /* Stack vertically */
+        grid-template-columns: minmax(0, 1fr);
     }
+}
+
+/* Section navigation and cards shared by the banner pages. */
+.below-banner-content .home-nav {
+    min-width: 0;
+}
+
+@media (max-width: 700px) {
+    /* Override the existing page-level styles without affecting desktop layouts. */
+    .below-banner-content .home-nav {
+        flex-wrap: wrap;
+        gap: 0.5rem 1rem;
+    }
+
+    .below-banner-content .research-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        width: auto;
+        gap: 1rem;
+    }
+
+    .below-banner-content .research-card {
+        min-width: 0;
+    }
+
+    /* Leave room for the site header and up to three rows of section links. */
+    .below-banner-content .home-section:target::before {
+        height: 200px;
+        margin-top: -200px;
+    }
+}
+
+.fusion-table-scroll {
+    max-width: 100%;
+    margin: 1.5rem auto;
+    overflow-x: auto;
+}
+
+.fusion-table-scroll .fusion-table {
+    margin: 0 auto;
+}
+
+.fusion-table-scroll:focus-visible {
+    outline: 2px solid #158CBA;
+    outline-offset: 2px;
 }
 
 .sidebar-news-block h1 {
@@ -627,6 +672,7 @@
 /* Publication Links */
 .publication-links {
     display: flex;
+    flex-wrap: wrap;
     gap: 0.5rem;
 }
 
